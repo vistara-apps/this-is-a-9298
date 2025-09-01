@@ -83,8 +83,8 @@ function HabitCreator({ onSave, onClose }) {
   }
 
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50 animate-fade-in">
-      <div className="bg-white rounded-xl max-w-md w-full max-h-[90vh] overflow-y-auto animate-scale-in">
+    <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-2 sm:p-4 z-50 animate-fade-in">
+      <div className="bg-white rounded-xl max-w-md w-full max-h-[95vh] sm:max-h-[90vh] overflow-y-auto animate-scale-in">
         <div className="p-6">
           {/* Header */}
           <div className="flex items-center justify-between mb-6">
@@ -92,8 +92,9 @@ function HabitCreator({ onSave, onClose }) {
             <button
               onClick={onClose}
               className="btn-ghost p-2 h-auto"
+              aria-label="Close habit creator"
             >
-              <X className="w-5 h-5" />
+              <X className="w-5 h-5" aria-hidden="true" />
             </button>
           </div>
 
@@ -106,9 +107,10 @@ function HabitCreator({ onSave, onClose }) {
                   key={index}
                   onClick={() => handlePresetSelect(preset)}
                   className="p-3 border border-gray-200 rounded-lg hover:bg-gray-50 text-left transition-colors"
+                  aria-label={`Use preset: ${preset.name} - ${preset.description}`}
                 >
                   <div className="flex items-center space-x-3">
-                    <div className="w-8 h-8 bg-gray-100 rounded-lg flex items-center justify-center">
+                    <div className="w-8 h-8 bg-gray-100 rounded-lg flex items-center justify-center" aria-hidden="true">
                       {preset.icon}
                     </div>
                     <div>

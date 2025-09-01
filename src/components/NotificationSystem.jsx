@@ -31,14 +31,16 @@ function NotificationSystem({ notifications, onDismiss, onComplete }) {
                     onDismiss(notification.id)
                   }}
                   className="btn-primary text-xs px-3 py-1 h-auto"
+                  aria-label={`Mark ${notification.habitName} as complete`}
                 >
-                  <Check className="w-3 h-3 mr-1" />
+                  <Check className="w-3 h-3 mr-1" aria-hidden="true" />
                   Done
                 </button>
                 
                 <button
                   onClick={() => onDismiss(notification.id)}
                   className="btn-ghost text-xs px-3 py-1 h-auto"
+                  aria-label={`Dismiss ${notification.habitName} notification for now`}
                 >
                   Later
                 </button>
@@ -48,8 +50,9 @@ function NotificationSystem({ notifications, onDismiss, onComplete }) {
             <button
               onClick={() => onDismiss(notification.id)}
               className="btn-ghost p-1 h-auto flex-shrink-0"
+              aria-label={`Close ${notification.habitName} notification`}
             >
-              <X className="w-4 h-4" />
+              <X className="w-4 h-4" aria-hidden="true" />
             </button>
           </div>
         </div>
