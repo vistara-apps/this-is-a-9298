@@ -17,14 +17,14 @@ function Dashboard({ habits, onCompleteHabit, onUpdateHabit, onDeleteHabit }) {
   return (
     <div className="space-y-8">
       {/* Stats Overview */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
         <div className="card bg-gradient-to-r from-emerald-500 to-teal-600 text-white border-0">
           <div className="flex items-center justify-between">
             <div>
               <p className="text-emerald-100 text-sm font-medium">Today's Progress</p>
-              <p className="text-3xl font-bold">{completedToday}/{habits.length}</p>
+              <p className="text-2xl md:text-3xl font-bold">{completedToday}/{habits.length}</p>
             </div>
-            <Target className="w-8 h-8 text-emerald-200" />
+            <Target className="w-6 h-6 md:w-8 md:h-8 text-emerald-200" aria-hidden="true" />
           </div>
         </div>
 
@@ -32,19 +32,19 @@ function Dashboard({ habits, onCompleteHabit, onUpdateHabit, onDeleteHabit }) {
           <div className="flex items-center justify-between">
             <div>
               <p className="text-purple-100 text-sm font-medium">Total Streak</p>
-              <p className="text-3xl font-bold">{totalStreak}</p>
+              <p className="text-2xl md:text-3xl font-bold">{totalStreak}</p>
             </div>
-            <Trophy className="w-8 h-8 text-purple-200" />
+            <Trophy className="w-6 h-6 md:w-8 md:h-8 text-purple-200" aria-hidden="true" />
           </div>
         </div>
 
-        <div className="card bg-gradient-to-r from-orange-500 to-red-600 text-white border-0">
+        <div className="card bg-gradient-to-r from-orange-500 to-red-600 text-white border-0 sm:col-span-2 md:col-span-1">
           <div className="flex items-center justify-between">
             <div>
               <p className="text-orange-100 text-sm font-medium">Average Streak</p>
-              <p className="text-3xl font-bold">{averageStreak}</p>
+              <p className="text-2xl md:text-3xl font-bold">{averageStreak}</p>
             </div>
-            <TrendingUp className="w-8 h-8 text-orange-200" />
+            <TrendingUp className="w-6 h-6 md:w-8 md:h-8 text-orange-200" aria-hidden="true" />
           </div>
         </div>
       </div>
@@ -63,7 +63,7 @@ function Dashboard({ habits, onCompleteHabit, onUpdateHabit, onDeleteHabit }) {
             <p className="text-text-secondary mb-4">Create your first habit to get started with HabitFlow</p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
             {habits.map(habit => (
               <HabitCard
                 key={habit.id}

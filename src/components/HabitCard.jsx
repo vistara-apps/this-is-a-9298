@@ -54,6 +54,8 @@ function HabitCard({ habit, onComplete, onUpdate, onDelete }) {
         <button
           onClick={() => setShowSettings(!showSettings)}
           className="btn-ghost p-2 h-auto"
+          aria-label="Toggle habit settings"
+          aria-expanded={showSettings}
         >
           <Settings className="w-4 h-4" />
         </button>
@@ -94,8 +96,9 @@ function HabitCard({ habit, onComplete, onUpdate, onDelete }) {
             ? 'bg-emerald-100 text-emerald-700 cursor-not-allowed' 
             : 'btn-primary hover:scale-105'
         }`}
+        aria-label={isCompletedToday ? `${habit.name} already completed today` : `Mark ${habit.name} as complete`}
       >
-        <Check className="w-4 h-4 mr-2" />
+        <Check className="w-4 h-4 mr-2" aria-hidden="true" />
         {isCompletedToday ? 'Completed Today!' : 'Mark Complete'}
       </button>
 
@@ -105,8 +108,9 @@ function HabitCard({ habit, onComplete, onUpdate, onDelete }) {
           <button
             onClick={() => onDelete(habit.id)}
             className="w-full btn btn-secondary text-red-600 hover:bg-red-50"
+            aria-label={`Delete habit: ${habit.name}`}
           >
-            <Trash2 className="w-4 h-4 mr-2" />
+            <Trash2 className="w-4 h-4 mr-2" aria-hidden="true" />
             Delete Habit
           </button>
         </div>
